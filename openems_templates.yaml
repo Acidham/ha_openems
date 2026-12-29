@@ -283,8 +283,8 @@ decluttering_templates:
           variables:
             device_id: |
               temp => {return this.hass.entities[temp].device_id}
-            device_model: |
-              temp => {return this.hass.devices[temp].model}
+            device_alias: |
+              temp => {const name = this.hass.devices[temp].name; const alias = name.match(/^\S+ \((.*)\)$/); return alias ? alias[1] : name}
           entities:
             - switch.[[system]]_ctrlemergencycapacityreserve[[ctrlemergencycapacityreserve_id]]_isreservesocenabled
           card:
@@ -293,7 +293,7 @@ decluttering_templates:
             heading_style: title
             heading: >-
               ${
-              device_model(device_id('switch.[[system]]_ctrlemergencycapacityreserve[[ctrlemergencycapacityreserve_id]]_isreservesocenabled'))
+              device_alias(device_id('switch.[[system]]_ctrlemergencycapacityreserve[[ctrlemergencycapacityreserve_id]]_isreservesocenabled'))
               }
         - type: entities
           entities:
@@ -327,8 +327,8 @@ decluttering_templates:
           variables:
             device_id: |
               temp => {return this.hass.entities[temp].device_id}
-            device_model: |
-              temp => {return this.hass.devices[temp].model}
+            device_alias: |
+              temp => {const name = this.hass.devices[temp].name; const alias = name.match(/^\S+ \((.*)\)$/); return alias ? alias[1] : name}
           entities:
             - entity: sensor.[[system]]_evcs[[evcs_id]]_state
           card:
@@ -337,7 +337,7 @@ decluttering_templates:
             heading_style: title
             heading: >-
               ${
-              device_model(device_id('sensor.[[system]]_evcs[[evcs_id]]_state'))
+              device_alias(device_id('sensor.[[system]]_evcs[[evcs_id]]_state'))
               }
         - type: entities
           entities:
@@ -588,8 +588,8 @@ decluttering_templates:
           variables:
             device_id: |
               temp => {return this.hass.entities[temp].device_id}
-            device_model: |
-              temp => {return this.hass.devices[temp].model}
+            device_alias: |
+              temp => {const name = this.hass.devices[temp].name; const alias = name.match(/^\S+ \((.*)\)$/); return alias ? alias[1] : name}
           entities:
             - sensor.[[system]]_ctrlevse[[ctrlevse_id]]_actualmode
           card:
@@ -598,7 +598,7 @@ decluttering_templates:
             heading_style: title
             heading: >-
               ${
-              device_model(device_id('sensor.[[system]]_ctrlevse[[ctrlevse_id]]_actualmode'))
+              device_alias(device_id('sensor.[[system]]_ctrlevse[[ctrlevse_id]]_actualmode'))
               }
         - type: vertical-stack
           cards:
@@ -882,8 +882,8 @@ decluttering_templates:
           variables:
             device_id: |
               temp => {return this.hass.entities[temp].device_id}
-            device_model: |
-              temp => {return this.hass.devices[temp].model}
+            device_alias: |
+              temp => {const name = this.hass.devices[temp].name; const alias = name.match(/^\S+ \((.*)\)$/); return alias ? alias[1] : name}
           entities:
             - sensor.[[system]]_ctrlgridoptimizedcharge[[ctrlgridoptimizedcharge_id]]_targetminute
           card:
@@ -892,7 +892,7 @@ decluttering_templates:
             heading_style: title
             heading: >-
               ${
-              device_model(device_id('sensor.[[system]]_ctrlgridoptimizedcharge[[ctrlgridoptimizedcharge_id]]_targetminute'))
+              device_alias(device_id('sensor.[[system]]_ctrlgridoptimizedcharge[[ctrlgridoptimizedcharge_id]]_targetminute'))
               }
         - type: entities
           entities:
